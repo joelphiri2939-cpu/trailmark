@@ -1,0 +1,6 @@
+{ "indexes": [
+  { "collectionGroup": "invitations", "queryScope": "COLLECTION", "fields": [
+    { "fieldPath": "projectId", "order": "ASCENDING" }, { "fieldPath": "emailLower", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" } ] },
+  { "collectionGroup": "invitations", "queryScope": "COLLECTION", "fields": [
+    { "fieldPath": "emailLower", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" } ] }
+], "fieldOverrides": [] }

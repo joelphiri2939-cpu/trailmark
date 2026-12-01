@@ -1,0 +1,18 @@
+name: test
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd functions && npm install && npm test
+      - run: npm install && npm run build
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install && cd functions && npm install && npx firebase-tools emulators:exec --only firestore --project demo-trailmark "node --test test/rules.test.js"

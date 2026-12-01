@@ -1,0 +1,27 @@
+name = "trailmark-files"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "contract-7e47a"
+ALLOWED_ORIGIN = "https://YOUR-PAGES-DOMAIN.pages.dev"
+MAIL_FROM = "Trailmark <noreply@YOUR-VERIFIED-DOMAIN>"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "trailmark-files"   # create PRIVATE: wrangler r2 bucket create trailmark-files
+
+[[r2_buckets]]
+binding = "BACKUP"
+bucket_name = "trailmark-files-backup"   # wrangler r2 bucket create trailmark-files-backup
+
+[triggers]
+crons = ["0 3 * * *"]
+
+[[unsafe.bindings]]
+name = "RL"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+# Secrets (never in this file):  wrangler secret put UPLOAD_SECRET ; wrangler secret put RESEND_API_KEY
