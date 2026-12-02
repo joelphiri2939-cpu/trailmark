@@ -1,2 +1,8 @@
 import { defineConfig } from 'vite';
-export default defineConfig({ build: { outDir: 'dist' } });
+
+export default defineConfig({
+  base: '/trailmark/',
+  build: {
+    outDir: 'dist'
+  }
+});

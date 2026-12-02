@@ -1,18 +1,69 @@
-name: test
-on: [push, pull_request]
+name: test-and-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
 jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: cd functions && npm install && npm test
-      - run: npm install && npm run build
+        with:
+          node-version: 20
+
+      - run: cd functions && npm ci && npm test
+
+      - run: npm ci && npm run build
+
   rules:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm install && cd functions && npm install && npx firebase-tools emulators:exec --only firestore --project demo-trailmark "node --test test/rules.test.js"
+        with:
+          node-version: 20
+
+      - run: npm ci && cd functions && npm ci && npx firebase-tools emulators:exec --only firestore --project demo-trailmark "node --test test/rules.test.js"
+
+  deploy:
+    needs: [unit, rules]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
