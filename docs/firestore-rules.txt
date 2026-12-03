@@ -1,0 +1,44 @@
+// REFERENCE ONLY — paste into Firebase Console → Firestore → Rules, and keep it maintained there.
+// The Render server uses the Admin SDK (bypasses rules) for ALL writes, so the browser gets read-only access
+// to project data plus a tiny profile write. Everything not listed is denied (smsOutbox, phoneCodes, ops, pendingUploads...).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+    function pdoc(pid) { return /databases/$(database)/documents/projects/$(pid)/participants/$(request.auth.uid); }
+    function isMember(pid) { return verified() && exists(pdoc(pid)) && get(pdoc(pid)).data.status == 'active'; }
+    function isManager(pid) { return isMember(pid) && get(pdoc(pid)).data.role in ['owner','admin']; }
+
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName','email','createdAt'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName'])
+        && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100;
+      allow delete: if false;   // phone, phoneVerified and smsOptIn are server-written only
+      match /notifications/{id} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+        allow create, delete: if false;
+      }
+    }
+    match /{path=**}/participants/{p} { allow read: if verified() && resource.data.uid == request.auth.uid; }
+    match /projects/{pid} {
+      allow read: if isMember(pid);
+      allow write: if false;
+      match /invitations/{id} { allow read: if isManager(pid); allow write: if false; }
+      match /{coll}/{id} {
+        allow read: if isMember(pid) && coll in ['participants','agreements','agreementVersions','acceptances','amendments','milestones',
+          'progressReports','expenses','invoices','payments','disputes','responses','files','auditEvents'];
+        allow write: if false;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+// Indexes to enable manually (Console → Firestore → Indexes → Single field → Add exemption, Collection group scope):
+//   participants.uid (ascending)   invitations.email (ascending)

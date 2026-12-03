@@ -3,13 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff4f1f">
 <title>Trailmark – Project Accountability Platform</title>
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#ff4f1f"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4dad0;--surface:#fff;--text:#2a2a2a;--muted:#777;--line:#e8e8e8;--orange:#ff4f1f;--sky1:#2f8fc4;--sky2:#e9b98a;--leaf:#2f6b34;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a18;--surface:#262321;--text:#f2ede8;--muted:#a9a29b;--line:#3a3532}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto}
+nav{display:flex;justify-content:space-between;background:var(--orange);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.logo{padding:16px 20px;font-size:18px;font-weight:500;letter-spacing:0;text-transform:none;background:var(--sky1)}
+.navl{display:flex;gap:18px;align-items:center;padding:0 16px;flex:1;justify-content:flex-end}.navl a{color:#fff;text-decoration:none}
+.navr{background:#fff;color:#222;padding:0 18px;cursor:pointer;border:0;font:inherit;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,var(--sky1),#6ab4d8 45%,var(--sky2));padding:48px 22px 0;min-height:620px}
+.hero h1{font-size:clamp(44px,11vw,96px);line-height:1.12;font-weight:400;margin:0;letter-spacing:-.02em;max-width:640px}
+.hero p{max-width:260px;font-size:13px;margin:22px 0}
+.btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:10px 18px;margin:2px 0;font:600 12px Inter,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--orange);border:1px solid var(--orange)}.btn:disabled{opacity:.5}
+.city{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none}
+.bld{position:absolute;bottom:0;border-radius:6px 6px 0 0}
+.chip{position:absolute;background:#fff;color:#222;border-radius:999px;padding:8px 16px 8px 34px;font-size:11px;font-weight:600;box-shadow:0 4px 14px #0002}
+.chip:before{content:"✓";position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;border-radius:50%;background:#4caf50;color:#fff;font-size:10px;text-align:center;line-height:16px}
+.bush{position:absolute;bottom:-30px;border-radius:50%;background:var(--leaf)}
+.sec{background:var(--surface);padding:48px 22px}
+.eyebrow{color:var(--orange);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sec h2{font-size:clamp(28px,5vw,40px);font-weight:400;line-height:1.2;margin:10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line);margin-top:36px}
+.col{padding:26px 20px 30px;border-right:1px solid var(--line)}.col:first-child{padding-left:0}
+.col .n{font-size:8px;color:var(--orange);font-weight:600}.col h3{font-size:18px;font-weight:400;margin:8px 0}.col p{font-size:12px;color:var(--muted)}
+.band{height:200px;background:linear-gradient(180deg,#87c1de,#cfe3ea 70%,#eee);position:relative;overflow:hidden}
+.band .desk{position:absolute;left:12%;right:12%;bottom:0;height:70px;background:#2a2a2a;border-radius:8px 8px 0 0}
+.band .blk{position:absolute;bottom:70px;width:90px;height:90px;background:var(--orange)}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}.q{font-size:12px;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--orange);color:#fff;padding:12px 18px;font-weight:600;font-size:13px}
+.bar button{background:#fff;color:#222;border:0;border-radius:999px;padding:6px 14px;margin-left:6px;font:600 11px Inter;cursor:pointer}
+.banner{background:#222;color:#fff;padding:10px 18px;font-size:13px}.banner button{margin-left:8px;border:0;border-radius:999px;padding:4px 12px}
+.panel{background:var(--surface);margin:14px;padding:20px;border-radius:14px}.panel h2{margin:0 0 12px;font-weight:500;font-size:20px}
+input,select,textarea{width:100%;padding:11px 12px;margin:0 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+label.note input{margin-top:2px}
+.proj{padding:14px 0;border-top:1px solid var(--line);cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--orange);font-weight:600}
+.ev{border-left:2px solid var(--orange);padding:4px 0 14px 14px;margin:0 0 6px 4px;word-break:break-word}.ev.pend{border-color:var(--muted)}.ev small{color:var(--muted);display:block}
+.ev pre{white-space:pre-wrap;font-size:11px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.tab{flex:none;border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:6px 14px;font:500 12px Inter;cursor:pointer}.tab.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+#modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}#modal .panel{width:100%;max-width:380px;margin:0}
+.note{font-size:12px;color:var(--muted)}.err{color:#d33;font-size:12px}
+</style>
 </head>
 <body>
-<div id="root"><p style="padding:24px">Loading…</p></div>
-<script type="module" src="/src/main.js"></script>
+<div id="root"></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import * as A from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import * as fs from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { createRoot } from 'https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1';
+import { html, useState, useEffect } from './ui/components/kit.js';
+import { Landing, AuthModal, Verify } from './ui/features/auth/Auth.js';
+import { Dashboard } from './ui/features/dashboard/Dashboard.js';
+import { Project } from './ui/features/projects/Project.js';
+
+// ---------- config ----------
+const API_URL = 'https://YOUR-SERVICE.onrender.com';   // your Render service URL (no trailing slash)
+const app = initializeApp({ apiKey: "AIzaSyAjUq9WIK10nu2q0C_b85P2kWwTkjmE6Xs", authDomain: "contract-7e47a.firebaseapp.com", projectId: "contract-7e47a",
+  storageBucket: "contract-7e47a.firebasestorage.app", messagingSenderId: "514455587143", appId: "1:514455587143:web:c5fcf28c7c490638e76462" });
+const auth = A.getAuth(app);
+const db = fs.initializeFirestore(app, { localCache: fs.persistentLocalCache({ tabManager: fs.persistentMultipleTabManager() }) });   // offline reads
+let cur = null;
+
+// ---------- server calls ----------
+const netErr = m => Object.assign(new Error(m || 'Server unreachable'), { network: true });
+async function call(path, body, retry = true) {
+  let r;
+  try { r = await fetch(API_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await auth.currentUser.getIdToken() }, body: JSON.stringify(body) }); }
+  catch { throw netErr(); }
+  if (r.status === 401 && retry) { await auth.currentUser.getIdToken(true); return call(path, body, false); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error?.message || 'Request failed'), { status: r.status, code: j.error?.code, network: [429, 502, 503, 504].includes(r.status) });
+  return j;
+}
+const newId = () => crypto.randomUUID().replace(/-/g, '');
+const exec = (type, pid, payload, opId = newId()) => call('/api/exec', { opId, type, pid, payload }).then(j => j.result);
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+
+// ---------- offline engine: IndexedDB queue + synchronisation ----------
+const idb = new Promise((ok, no) => { const r = indexedDB.open('trailmark', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('pending_operations', { keyPath: 'opId' }); r.result.createObjectStore('sync_metadata', { keyPath: 'k' }); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const store = async (mode, fn) => { const d = await idb; return new Promise((ok, no) => { const t = d.transaction('pending_operations', mode), q = fn(t.objectStore('pending_operations')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error); }); };
+const all = () => store('readonly', s => s.getAll()), put = o => store('readwrite', s => s.put(o)), del = id => store('readwrite', s => s.delete(id));
+const subs = new Set(), emit = () => subs.forEach(f => f());
+function watchQueue(pid, cb) {
+  const run = async () => cb((await all()).filter(o => o.uid === cur?.uid && (pid === '*' || o.pid === pid)).sort((a, b) => a.createdAt - b.createdAt));
+  subs.add(run); run(); return () => subs.delete(run);
+}
+async function enqueue({ type, pid, payload, files = [] }) {
+  if (!cur) throw new Error('Sign in first');
+  if (files.some(f => f.size > 15e6)) throw new Error('Files must be 15 MB or smaller');
+  if (files.some(f => !['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].includes(f.type))) throw new Error('Allowed files: JPEG, PNG, WebP, PDF');
+  try { await put({ opId: newId(), uid: cur.uid, pid, type, payload, files, createdAt: Date.now(), retries: 0, nextAt: 0, status: 'pending', error: null }); }
+  catch (e) { throw new Error(e.name === 'QuotaExceededError' ? 'Device storage is full; free space or remove attachments.' : 'Could not store on this device: ' + e.message); }
+  emit(); syncNow(); registerSync();
+}
+async function runOp(op) {
+  op.fileIds = op.fileIds || [];
+  for (let i = op.fileIds.length; i < (op.files || []).length; i++) {      // files first; progress is saved so retries never re-record finished files
+    const f = op.files[i], sha = hex(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()));
+    const t = await exec('uploadTicket', op.pid, { name: f.name, type: f.type, size: f.size, sha256: sha });
+    let r; try { r = await fetch(t.url, { method: 'PUT', headers: t.headers, body: f }); } catch { throw netErr('Upload interrupted'); }
+    if (!r.ok) throw new Error('Upload rejected (' + r.status + ')');
+    op.fileIds.push((await exec('fileRecord', op.pid, { fileId: t.fileId, name: f.name })).fileId); await put(op);
+  }
+  await exec(op.type, op.pid, { ...op.payload, ...(op.fileIds.length ? { fileIds: op.fileIds } : {}) }, op.opId);   // opId = idempotency key
+}
+let syncing = false;
+async function syncNow(manual) {
+  if (syncing || !cur || !auth.currentUser) return; syncing = true; emit();
+  try {
+    for (const op of (await all()).filter(o => o.uid === cur.uid).sort((a, b) => a.createdAt - b.createdAt)) {
+      if (!manual && (op.status === 'failed' || op.nextAt > Date.now())) continue;
+      try { await runOp(op); await del(op.opId); }
+      catch (e) {
+        if (e.network && op.retries < 8) { op.retries++; op.nextAt = Date.now() + Math.min(3e5, 2 ** op.retries * 2000) * (0.5 + Math.random()); op.error = 'Waiting for connection: ' + e.message; await put(op); break; }
+        op.status = 'failed'; op.error = e.message; await put(op);
+      }
+      emit();
+    }
+  } finally { syncing = false; emit(); }
+}
+const registerSync = () => navigator.serviceWorker?.ready.then(r => r.sync?.register('tm-sync')).catch(() => {});
+const retryOp = async id => { const o = (await all()).find(x => x.opId === id); if (o) { o.status = 'pending'; o.retries = 0; o.nextAt = 0; o.error = null; await put(o); emit(); syncNow(true); } };
+const discardOp = async id => { if (confirm('Discard this unsynced record? It has not been saved to the server.')) { await del(id); emit(); } };
+addEventListener('online', () => syncNow()); document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow()); setInterval(() => syncNow(), 30000);
+navigator.serviceWorker?.addEventListener('message', e => e.data === 'sync' && syncNow());
+
+// ---------- services handed to the UI ----------
+const svc = { db, fs, call, exec, enqueue, watchQueue, retryOp, discardOp, syncNow: () => syncNow(true),
+  async download(pid, id) { const r = await exec('downloadTicket', pid, { fileId: id }), a = document.createElement('a'); a.href = r.url; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); },
+  auth: {
+    signIn: (e, p) => A.signInWithEmailAndPassword(auth, e, p),
+    async register(name, e, p) { if (!name?.trim() || (p || '').length < 8) throw new Error('Enter your name and a password of 8+ characters');
+      const { user } = await A.createUserWithEmailAndPassword(auth, e, p); await A.updateProfile(user, { displayName: name.trim() });
+      await fs.setDoc(fs.doc(db, 'users', user.uid), { displayName: name.trim(), email: user.email, createdAt: fs.serverTimestamp() }); await A.sendEmailVerification(user); },
+    reset: e => A.sendPasswordResetEmail(auth, e), resend: () => A.sendEmailVerification(auth.currentUser),
+    async reload() { await auth.currentUser.reload(); await auth.currentUser.getIdToken(true); window.dispatchEvent(new Event('tm-auth')); },
+    async out() { const n = (await all()).filter(o => o.uid === cur?.uid).length; if (n && !confirm(`${n} record(s) exist only on this device and have not synced. They stay here and sync when you sign in again on this device. Sign out anyway?`)) return; await A.signOut(auth); } } };
+
+// ---------- app ----------
+function App() {
+  const [user, setUser] = useState(undefined), [, bump] = useState(0), [modal, setModal] = useState(false), [pid, setPid] = useState(location.hash.startsWith('#p/') ? location.hash.slice(3) : null), [pc, setPc] = useState(0), [upd, setUpd] = useState(null);
+  useEffect(() => { const u = A.onAuthStateChanged(auth, x => { cur = x; setUser(x); setModal(false); if (x) syncNow(); }), f = () => bump(n => n + 1); window.addEventListener('tm-auth', f); return () => { u(); window.removeEventListener('tm-auth', f); }; }, []);
+  useEffect(() => svc.watchQueue('*', l => setPc(l.length)), [user]);
+  useEffect(() => { const f = e => setUpd(e.detail); addEventListener('tm-update', f); return () => removeEventListener('tm-update', f); }, []);
+  const open = id => { location.hash = id ? 'p/' + id : ''; setPid(id); };
+  if (user === undefined) return html`<div class="panel"><p class="note">Loading…</p></div>`;
+  if (!user) return html`<div><${Landing} open=${() => setModal(true)} />${modal && html`<${AuthModal} svc=${svc} close=${() => setModal(false)} />`}</div>`;
+  const au = auth.currentUser;
+  return html`<div>
+   ${upd && html`<div class="banner">A new version is ready.<button onClick=${() => upd.postMessage('SKIP_WAITING')}>Update now</button></div>`}
+   <div class="bar"><span>Trailmark · ${user.email}</span><span>${pc > 0 ? pc + ' pending ' : ''}<button onClick=${() => svc.syncNow()}>Sync</button><button onClick=${() => svc.auth.out()}>Sign out</button></span></div>
+   ${!au.emailVerified ? html`<${Verify} svc=${svc} user=${au} />` : pid ? html`<${Project} svc=${svc} user=${au} pid=${pid} back=${() => open(null)} />` : html`<${Dashboard} svc=${svc} user=${au} open=${open} />`}</div>`;
+}
+createRoot(document.getElementById('root')).render(html`<${App} />`);
+
+// ---------- PWA ----------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js').then(reg => {
+  const watch = w => w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) dispatchEvent(new CustomEvent('tm-update', { detail: w })); });
+  if (reg.waiting && navigator.serviceWorker.controller) dispatchEvent(new CustomEvent('tm-update', { detail: reg.waiting }));
+  reg.addEventListener('updatefound', () => watch(reg.installing));
+  navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+}).catch(() => {});
+</script>
 </body>
 </html>
